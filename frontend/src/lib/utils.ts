@@ -2,7 +2,8 @@ import clsx, { type ClassValue } from 'clsx';
 
 export const cn = (...v: ClassValue[]) => clsx(v);
 
-export const APP_NAME = 'Smart Stack Developers';
+export const APP_NAME = 'Price Monitor';
+export const COMPANY_NAME = 'Smart Stack Developers';
 
 export function money(value: number | null | undefined, currency = 'USD') {
   if (value === null || value === undefined || Number.isNaN(value)) return '—';

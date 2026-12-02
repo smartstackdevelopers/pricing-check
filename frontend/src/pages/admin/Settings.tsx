@@ -18,7 +18,7 @@ export default function Settings() {
   const [tab, setTab] = useState<Tab>('general');
   const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [content, setContent] = useState({ heroTitle: 'Know every competitor price change — automatically', heroSubtitle: 'Track competitor prices, get alerts and win more sales.', footerNote: '© Smart Stack Developers. All rights reserved.' });
+  const [content, setContent] = useState({ heroTitle: 'Know every competitor price change — automatically', heroSubtitle: 'Track competitor prices, get alerts and win more sales.', footerNote: '© Price Monitor by Smart Stack Developers. All rights reserved.' });
   const [saved, setSaved] = useState<PlatformSettings | null>(null);
   const [confirmMaint, setConfirmMaint] = useState(false);
   useEffect(() => { if (data) { setS(data); setSaved(data); } }, [data]);

@@ -528,7 +528,7 @@ export function persistPlatform(s: PlatformSettings) {
 }
 
 const defaultPlatform: PlatformSettings = {
-  platformName: 'Smart Stack Developers',
+  platformName: 'Price Monitor',
   supportEmail: 'support@smartstackdevelopers.com',
   maintenanceMode: false,
   announcement: '',

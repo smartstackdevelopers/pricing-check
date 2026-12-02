@@ -66,6 +66,6 @@ export function useClickOutside(ref: RefObject<HTMLElement>, onOutside: () => vo
 
 export function useDocumentTitle(title: string) {
   useEffect(() => {
-    document.title = `${title} · Smart Stack Developers`;
+    document.title = `${title} · Price Monitor`;
   }, [title]);
 }
