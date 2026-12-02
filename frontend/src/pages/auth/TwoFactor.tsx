@@ -76,7 +76,7 @@ export default function TwoFactor() {
 
   /* ---------- Step 3 (setup): recovery codes ---------- */
   if (codes) {
-    const text = `PriceWatch recovery codes for ${pending.user.email}\n\n${codes.join('\n')}\n\nEach code can be used once.`;
+    const text = `Smart Stack Developers recovery codes for ${pending.user.email}\n\n${codes.join('\n')}\n\nEach code can be used once.`;
     return (
       <div>
         <Stepper steps={['Install app', 'Verify', 'Recovery codes']} current={2} />
@@ -94,7 +94,7 @@ export default function TwoFactor() {
             onClick={() => {
               const a = document.createElement('a');
               a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
-              a.download = 'pricewatch-recovery-codes.txt';
+              a.download = 'smartstack-recovery-codes.txt';
               a.click();
               URL.revokeObjectURL(a.href);
             }}

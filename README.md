@@ -1,6 +1,6 @@
 # pricing-check
 
-Competitor price monitoring platform (PriceWatch).
+Competitor price monitoring platform by Smart Stack Developers.
 
 | Folder | What it is |
 |---|---|

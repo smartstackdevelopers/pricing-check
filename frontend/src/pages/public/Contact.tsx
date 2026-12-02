@@ -81,7 +81,7 @@ export default function Contact() {
         </div>
         <aside className="space-y-4">
           {[
-            { icon: <Mail />, t: 'Email', d: 'support@pricewatch.io' },
+            { icon: <Mail />, t: 'Email', d: 'support@smartstackdevelopers.com' },
             { icon: <Clock />, t: 'Response time', d: 'Within 24 hours, Monday–Friday' },
             { icon: <MapPin />, t: 'Office', d: 'Remote-first team, serving retailers worldwide' },
           ].map((c) => (

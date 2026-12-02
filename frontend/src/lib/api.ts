@@ -99,7 +99,7 @@ export const authApi = {
   mfaSetup: async (email: string) => {
     // Real API: POST /auth/2fa/setup → TOTP secret + otpauth URL (rendered as a QR code).
     const secret = Array.from({ length: 16 }, (_, i) => 'ABCDEFGHJKLMNPQRSTUVWXYZ234567'[(email.charCodeAt(i % email.length) * (i + 7)) % 30]).join('');
-    return ok({ secret, otpauthUrl: `otpauth://totp/PriceWatch:${encodeURIComponent(email)}?secret=${secret}&issuer=PriceWatch` }, 400);
+    return ok({ secret, otpauthUrl: `otpauth://totp/Smart%20Stack%20Developers:${encodeURIComponent(email)}?secret=${secret}&issuer=Smart%20Stack%20Developers` }, 400);
   },
   async verifyMfa(code: string, kind: 'totp' | 'recovery' = 'totp') {
     await delay(600);

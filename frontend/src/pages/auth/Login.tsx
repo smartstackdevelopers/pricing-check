@@ -91,7 +91,7 @@ export default function Login() {
           <Button size="sm" variant="outline" icon={<Building2 className="h-3.5 w-3.5" />} onClick={() => { billingApi.demoSetExpired(false); doLogin('owner@mystore.com', 'demo1234'); }}>Customer</Button>
           <Button size="sm" variant="outline" icon={<Clock className="h-3.5 w-3.5" />} onClick={() => { billingApi.demoSetExpired(true); doLogin('owner@mystore.com', 'demo1234'); }}>Expired trial</Button>
           <Button size="sm" variant="outline" icon={<User className="h-3.5 w-3.5" />} onClick={() => doLogin('viewer@mystore.com', 'demo1234')}>Viewer</Button>
-          <Button size="sm" variant="outline" icon={<ShieldCheck className="h-3.5 w-3.5" />} onClick={() => doLogin('admin@pricewatch.io', 'demo1234')}>Super admin</Button>
+          <Button size="sm" variant="outline" icon={<ShieldCheck className="h-3.5 w-3.5" />} onClick={() => doLogin('admin@smartstackdevelopers.com', 'demo1234')}>Super admin</Button>
         </div>
         <button className="mt-3 text-xs text-slate-500 underline" onClick={async () => { await authApi.resendVerification(); toast.info('Tip', 'Any email + 6-char password works. "admin" in the email opens the admin panel.'); }}>
           How does demo login work?

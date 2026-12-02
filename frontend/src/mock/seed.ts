@@ -329,8 +329,8 @@ export const organizations: Organization[] = companies.map((name, i) => {
 });
 
 export const adminUsers: AdminUser[] = [
-  { id: 'usr_admin', name: 'Super Admin', email: 'admin@pricewatch.io', role: 'SUPER_ADMIN', organization: '—', status: 'ACTIVE', verified: true, lastLogin: ago(3), createdAt: ago(60 * 24 * 400) },
-  { id: 'usr_support', name: 'Nadia Support', email: 'nadia@pricewatch.io', role: 'SUPPORT_ADMIN', organization: '—', status: 'ACTIVE', verified: true, lastLogin: ago(90), createdAt: ago(60 * 24 * 200) },
+  { id: 'usr_admin', name: 'Super Admin', email: 'admin@smartstackdevelopers.com', role: 'SUPER_ADMIN', organization: '—', status: 'ACTIVE', verified: true, lastLogin: ago(3), createdAt: ago(60 * 24 * 400) },
+  { id: 'usr_support', name: 'Nadia Support', email: 'nadia@smartstackdevelopers.com', role: 'SUPPORT_ADMIN', organization: '—', status: 'ACTIVE', verified: true, lastLogin: ago(90), createdAt: ago(60 * 24 * 200) },
   ...Array.from({ length: 46 }, (_, i): AdminUser => {
     const first = firstNames[i % firstNames.length]!;
     const last = lastNames[(i * 5) % lastNames.length]!;
@@ -528,17 +528,17 @@ export function persistPlatform(s: PlatformSettings) {
 }
 
 const defaultPlatform: PlatformSettings = {
-  platformName: 'PriceWatch',
-  supportEmail: 'support@pricewatch.io',
+  platformName: 'Smart Stack Developers',
+  supportEmail: 'support@smartstackdevelopers.com',
   maintenanceMode: false,
   announcement: '',
   workerConcurrency: 10,
   domainRpm: 10,
   retryCount: 3,
   failureThreshold: 5,
-  userAgent: 'PriceWatchBot/1.0 (+https://pricewatch.io/bot)',
+  userAgent: 'SmartStackBot/1.0 (+https://smartstackdevelopers.com/bot)',
   respectRobots: true,
-  fromEmail: 'alerts@pricewatch.io',
+  fromEmail: 'alerts@smartstackdevelopers.com',
   trialDays: 14,
   gracePeriodDays: 7,
   flags: { team: true, analytics: true, apiAccess: false, shopify: false },

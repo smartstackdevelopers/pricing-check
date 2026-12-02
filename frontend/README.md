@@ -1,4 +1,4 @@
-# PriceWatch — Frontend
+# Smart Stack Developers — Frontend
 
 React 18 + TypeScript + Tailwind CSS frontend for the Competitor Price Monitoring SaaS.
 It covers the public website, auth/onboarding, the customer dashboard and the super admin dashboard.

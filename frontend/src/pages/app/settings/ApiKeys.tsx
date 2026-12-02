@@ -65,7 +65,7 @@ export default function ApiKeys() {
         )}
       </Card>
       <Card title="Quick start">
-        <pre className="scrollbar-thin overflow-x-auto rounded-lg bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100">{`curl https://api.pricewatch.io/v1/products \\
+        <pre className="scrollbar-thin overflow-x-auto rounded-lg bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100">{`curl https://api.smartstackdevelopers.com/v1/products \\
   -H "Authorization: Bearer <YOUR_API_KEY>"`}</pre>
         <p className="mt-3 text-sm text-slate-600">Rate limit: 60 requests per minute per key. Read-only keys can list products, competitors, prices and price history.</p>
       </Card>
