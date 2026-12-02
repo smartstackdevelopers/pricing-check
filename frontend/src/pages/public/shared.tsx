@@ -48,18 +48,21 @@ export function Eyebrow({ children, dark }: { children: ReactNode; dark?: boolea
 
 export function PageHero({ eyebrow, title, subtitle, children, image }: { eyebrow: string; title: ReactNode; subtitle: ReactNode; children?: ReactNode; image?: string }) {
   return (
-    <section className="relative overflow-hidden border-b border-slate-200 bg-slate-50">
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
-      <div className={cn('container-page relative py-16 sm:py-20', image ? 'grid items-center gap-12 lg:grid-cols-2' : 'text-center')}>
-        <div>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className={cn('mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl', !image && 'mx-auto max-w-3xl')}>{title}</h1>
-          <p className={cn('mt-5 text-lg leading-relaxed text-slate-600', image ? 'max-w-xl' : 'mx-auto max-w-2xl')}>{subtitle}</p>
+    <section className="relative overflow-hidden bg-navy text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
+      <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-primary-600/40 blur-3xl motion-safe:animate-blob" />
+      <div className="absolute -bottom-32 left-10 h-80 w-80 rounded-full bg-fuchsia-600/25 blur-3xl motion-safe:animate-blob [animation-delay:-6s]" />
+      <div className={cn('container-page relative py-20', image ? 'grid items-center gap-12 lg:grid-cols-2' : 'text-center')}>
+        <div className="motion-safe:animate-rise-in">
+          <span className="inline-flex items-center rounded-full bg-gradient-to-r from-orange-500 via-pink-500 to-violet-500 bg-[length:200%_200%] px-4 py-1.5 text-xs font-bold uppercase tracking-wider shadow-lg shadow-pink-500/20 motion-safe:animate-gradient-x">{eyebrow}</span>
+          <h1 className={cn('mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl', !image && 'mx-auto max-w-3xl')}>{title}</h1>
+          <p className={cn('mt-5 text-lg leading-relaxed text-slate-300', image ? 'max-w-xl' : 'mx-auto max-w-2xl')}>{subtitle}</p>
           {children}
         </div>
         {image && (
-          <div className="relative hidden lg:block">
-            <div className="aspect-[4/3] overflow-hidden rounded-2xl shadow-xl ring-1 ring-slate-900/5">
+          <div className="relative hidden motion-safe:animate-rise-in lg:block">
+            <div className="absolute -inset-1.5 rounded-[1.4rem] bg-gradient-to-br from-primary-500/60 via-fuchsia-500/40 to-amber-400/50 blur-lg" />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/10">
               <Photo id={image} alt="" w={1100} h={825} />
             </div>
           </div>
@@ -82,17 +85,19 @@ export function SectionTitle({ eyebrow, title, subtitle, center = true }: { eyeb
 export function CtaBand() {
   return (
     <section className="container-page py-20">
-      <div className="relative overflow-hidden rounded-3xl bg-navy">
-        <div className="absolute inset-0 opacity-25">
+      <div className="relative overflow-hidden rounded-3xl bg-navy shadow-2xl shadow-primary-900/30">
+        <div className="absolute inset-0 opacity-30">
           <Photo id={photos.shopCounter} alt="" w={1600} h={700} />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/95 to-navy/60" />
+        <div className="absolute inset-0 bg-gradient-to-br from-navy via-indigo-900/95 to-primary-700/80" />
+        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-400/25 blur-3xl motion-safe:animate-blob" />
+        <div className="absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-fuchsia-500/25 blur-3xl motion-safe:animate-blob [animation-delay:-7s]" />
         <div className="relative grid gap-8 px-8 py-14 sm:px-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <div>
             <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Stop checking competitor prices by hand.</h2>
             <p className="mt-4 max-w-xl text-lg text-slate-300">Start your 14-day free trial. Set up your first products in under 3 minutes.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" to="/register" iconRight={<ArrowRight className="h-4 w-4" />}>Start free trial</Button>
+              <Button size="lg" variant="accent" className="shadow-lg shadow-orange-500/30" to="/register" iconRight={<ArrowRight className="h-4 w-4" />}>Start free trial</Button>
               <Button size="lg" variant="white" to="/contact">Talk to sales</Button>
             </div>
           </div>

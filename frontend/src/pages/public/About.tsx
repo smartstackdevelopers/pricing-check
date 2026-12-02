@@ -2,7 +2,7 @@ import { Eye, HeartHandshake, Target, Zap } from 'lucide-react';
 import { Avatar } from '@/components/ui';
 import { useDocumentTitle } from '@/lib/hooks';
 import { cn } from '@/lib/utils';
-import { CtaBand, PageHero, Photo, SectionTitle, photos, softTone } from './shared';
+import { CtaBand, PageHero, Photo, SectionTitle, photos, tone } from './shared';
 
 const values = [
   { icon: <Target />, title: 'Accuracy first', text: 'A wrong price is worse than no price. Every extraction is validated before it reaches your dashboard.' },
@@ -50,7 +50,7 @@ export default function About() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {values.map((v, i) => (
               <div key={v.title} className="card p-6">
-                <span className={cn('inline-flex h-11 w-11 items-center justify-center rounded-xl [&>svg]:h-5 [&>svg]:w-5', softTone(i))}>{v.icon}</span>
+                <span className={cn('inline-flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-lg [&>svg]:h-5 [&>svg]:w-5', tone(i))}>{v.icon}</span>
                 <h3 className="mt-4 text-lg font-bold">{v.title}</h3>
                 <p className="mt-2 text-slate-500">{v.text}</p>
               </div>

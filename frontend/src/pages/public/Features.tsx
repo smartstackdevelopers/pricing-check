@@ -2,7 +2,7 @@ import { Check, Sparkles } from 'lucide-react';
 import { Badge } from '@/components/ui';
 import { useDocumentTitle } from '@/lib/hooks';
 import { cn } from '@/lib/utils';
-import { BrowserFrame, CtaBand, PageHero, Photo, SectionTitle, photos, softTone } from './shared';
+import { BrowserFrame, CtaBand, PageHero, Photo, SectionTitle, photos, tone } from './shared';
 import { features } from './content';
 
 const upcoming = ['AI-powered pricing recommendations', 'Automatic competitor product matching', 'Shopify integration', 'WooCommerce integration', 'Automated repricing', 'Public API access', 'Mobile application'];
@@ -43,7 +43,7 @@ export default function Features() {
         {features.map((f, i) => (
           <div key={f.title} className={cn('grid items-center gap-10 lg:grid-cols-2', i % 2 && 'lg:[&>*:first-child]:order-2')}>
             <div>
-              <span className={cn('inline-flex h-11 w-11 items-center justify-center rounded-xl [&>svg]:h-5 [&>svg]:w-5', softTone(i))}>{f.icon}</span>
+              <span className={cn('inline-flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-lg [&>svg]:h-6 [&>svg]:w-6', tone(i))}>{f.icon}</span>
               <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900">{f.title}</h2>
               <p className="mt-3 text-lg leading-relaxed text-slate-600">{f.text}</p>
               <ul className="mt-6 space-y-3">
