@@ -2,7 +2,7 @@ import { Bell, Database, Globe, Link2, Package, Repeat, Search, ShieldCheck, Tre
 import { useDocumentTitle } from '@/lib/hooks';
 import { cn } from '@/lib/utils';
 import * as db from '@/mock/seed';
-import { CtaBand, PageHero, SectionTitle, tone } from './shared';
+import { CtaBand, PageHero, SectionTitle, photos, tone } from './shared';
 import { steps } from './content';
 
 const engine = [
@@ -15,7 +15,7 @@ export default function HowItWorks() {
   useDocumentTitle('How it works');
   return (
     <>
-      <PageHero eyebrow="How it works" title="From product URL to price alert — automatically" subtitle="Four steps for you. The rest runs in the background, around the clock." />
+      <PageHero image={photos.storeOwner} eyebrow="How it works" title="From product URL to price alert — automatically" subtitle="Four steps for you. The rest runs in the background, around the clock." />
       <section className="container-page py-20">
         <div className="relative mx-auto max-w-3xl">
           <div className="absolute bottom-4 left-6 top-4 w-0.5 bg-slate-200" />
