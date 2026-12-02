@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import { BellRing, LineChart, ShieldCheck } from 'lucide-react';
-import { Logo } from '@/components/Logo';
+import { CompanyCredit, Logo } from '@/components/Logo';
 
 // Lazy so the chart library is not part of the initial bundle (the panel is desktop-only anyway).
 const HeroChart = lazy(() => import('@/pages/public/HeroChart').then((m) => ({ default: m.HeroChart })));
@@ -28,6 +28,7 @@ export default function AuthLayout() {
               <HeroChart compact />
             </Suspense>
           </div>
+          <CompanyCredit dark className="mt-8" />
         </div>
       </aside>
       <main className="flex flex-col bg-white">
@@ -37,6 +38,7 @@ export default function AuthLayout() {
             <Outlet />
           </div>
         </div>
+        <div className="pb-6 text-center lg:hidden"><CompanyCredit /></div>
       </main>
     </div>
   );

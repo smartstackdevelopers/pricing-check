@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Github, Linkedin, Menu, Twitter, X } from 'lucide-react';
-import { CompanyCredit, Logo } from '@/components/Logo';
+import { CompanyBand, CompanyCredit, Logo } from '@/components/Logo';
 import { Button, Input } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
@@ -84,7 +84,7 @@ function Footer() {
   const toast = useToast();
   const cols = [
     { title: 'Product', links: [['Features', '/features'], ['How it works', '/how-it-works'], ['Pricing', '/pricing'], ['FAQ', '/faq']] },
-    { title: 'Company', links: [['About us', '/about'], ['Contact', '/contact'], ['Login', '/login'], ['Start free trial', '/register']] },
+    { title: 'Company', links: [['About us', '/about'], ['Smart Stack Developers', '/smart-stack-developers'], ['Contact', '/contact'], ['Login', '/login'], ['Start free trial', '/register']] },
     { title: 'Legal', links: [['Terms of service', '/terms'], ['Privacy policy', '/privacy']] },
   ];
   return (
@@ -120,6 +120,7 @@ function Footer() {
           </div>
         ))}
       </div>
+      <div className="container-page pb-10"><CompanyBand /></div>
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-3 py-5 text-xs text-slate-500 sm:flex-row">
           <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-4">

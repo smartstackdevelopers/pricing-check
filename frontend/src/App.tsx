@@ -13,6 +13,7 @@ const L = (f: () => Promise<{ default: ComponentType }>) => lazy(f);
 /* public */
 const Home = L(() => import('@/pages/public/Home'));
 const About = L(() => import('@/pages/public/About'));
+const Company = L(() => import('@/pages/public/Company'));
 const Features = L(() => import('@/pages/public/Features'));
 const HowItWorks = L(() => import('@/pages/public/HowItWorks'));
 const Pricing = L(() => import('@/pages/public/Pricing'));
@@ -82,6 +83,7 @@ export default function App() {
         <Route element={<PublicLayout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
+          <Route path="smart-stack-developers" element={<Company />} />
           <Route path="features" element={<Features />} />
           <Route path="how-it-works" element={<HowItWorks />} />
           <Route path="pricing" element={<Pricing />} />

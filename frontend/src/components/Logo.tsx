@@ -39,13 +39,29 @@ export function Logo({ to = '/', dark, collapsed }: { to?: string; dark?: boolea
   );
 }
 
-/** "A product of Smart Stack Developers" credit with the company's own S mark. */
+/** "Created by Smart Stack Developers" credit with the company's own S mark, linking to the company page. */
 export function CompanyCredit({ dark, className }: { dark?: boolean; className?: string }) {
   return (
-    <span className={cn('inline-flex items-center gap-2 text-xs', dark ? 'text-slate-400' : 'text-slate-500', className)}>
-      A product of
-      <img src="/logo-mark.png" alt="" aria-hidden width={16} height={16} className="h-4 w-4 object-contain" />
-      <span className={cn('font-semibold', dark ? 'text-slate-200' : 'text-slate-700')}>{COMPANY_NAME}</span>
-    </span>
+    <Link to="/smart-stack-developers" className={cn('group inline-flex items-center gap-2 text-xs', dark ? 'text-slate-400' : 'text-slate-500', className)}>
+      Created by
+      <img src="/logo-mark.png" alt="" aria-hidden width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+      <span className={cn('font-semibold group-hover:underline', dark ? 'text-slate-200' : 'text-slate-700')}>{COMPANY_NAME}</span>
+    </Link>
+  );
+}
+
+/** Large "Created by" band with the full company logo. */
+export function CompanyBand() {
+  return (
+    <Link to="/smart-stack-developers" className="group flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 transition hover:border-sky-400/40 hover:bg-white/[0.06] sm:flex-row">
+      <span className="flex items-center gap-4">
+        <img src="/logo-mark.png" alt="" aria-hidden width={44} height={44} className="h-11 w-11 object-contain" />
+        <span className="text-left">
+          <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Created by</span>
+          <span className="block text-lg font-extrabold text-white">Smart Stack <span className="text-sky-400">Developers</span></span>
+        </span>
+      </span>
+      <span className="text-sm font-semibold text-sky-300 group-hover:text-sky-200">About the company →</span>
+    </Link>
   );
 }
