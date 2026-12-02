@@ -2,7 +2,7 @@ import { Eye, HeartHandshake, Target, Zap } from 'lucide-react';
 import { Avatar } from '@/components/ui';
 import { useDocumentTitle } from '@/lib/hooks';
 import { cn } from '@/lib/utils';
-import { CtaBand, PageHero, Photo, SectionTitle, photos, tone } from './shared';
+import { CtaBand, PageHero, SectionTitle, tone } from './shared';
 
 const values = [
   { icon: <Target />, title: 'Accuracy first', text: 'A wrong price is worse than no price. Every extraction is validated before it reaches your dashboard.' },
@@ -18,12 +18,11 @@ export default function About() {
   useDocumentTitle('About us');
   return (
     <>
-      <PageHero image={photos.office} eyebrow="About us" title="We help online retailers price with confidence" subtitle="Built by e-commerce operators who were tired of spreadsheets and browser tabs." />
+      <PageHero eyebrow="About us" title="We help online retailers price with confidence" subtitle="Built by e-commerce operators who were tired of spreadsheets and browser tabs." />
       <section className="container-page grid gap-12 py-20 lg:grid-cols-2">
         <div>
           <SectionTitle center={false} eyebrow="Our story" title="From a spreadsheet to a platform" />
-          <div className="mt-6 aspect-[16/9] overflow-hidden rounded-2xl shadow-lg ring-1 ring-slate-900/5"><Photo id={photos.team} alt="Our team at work" w={1000} h={562} /></div>
-          <div className="mt-6 space-y-4 leading-relaxed text-slate-600">
+          <div className="mt-6 space-y-4 text-slate-600">
             <p>We started as an online electronics store. Every Monday, two people spent the whole day visiting competitor websites and copying prices into a spreadsheet. By Tuesday, half of it was already outdated.</p>
             <p>So we automated it — first for ourselves, then for friends running other stores. Today the platform monitors tens of thousands of competitor product pages every day for retailers of every size.</p>
           </div>
@@ -50,7 +49,7 @@ export default function About() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {values.map((v, i) => (
               <div key={v.title} className="card p-6">
-                <span className={cn('inline-flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-lg [&>svg]:h-5 [&>svg]:w-5', tone(i))}>{v.icon}</span>
+                <span className={cn('inline-flex h-11 w-11 items-center justify-center rounded-xl text-white [&>svg]:h-5 [&>svg]:w-5', tone(i))}>{v.icon}</span>
                 <h3 className="mt-4 text-lg font-bold">{v.title}</h3>
                 <p className="mt-2 text-slate-500">{v.text}</p>
               </div>
