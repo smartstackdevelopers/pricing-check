@@ -1,0 +1,4 @@
+# Generated report files (local storage driver)
+storage/
+dist/
+coverage/

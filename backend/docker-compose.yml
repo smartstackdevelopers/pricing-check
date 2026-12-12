@@ -1,0 +1,36 @@
+# Local infrastructure for development: PostgreSQL 16 + Redis 7.
+# Start with:  docker compose up -d
+# A unique project name and non-default ports keep this from clashing with other local projects.
+name: price-monitor
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: price-monitor-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pricemonitor
+      POSTGRES_PASSWORD: pricemonitor
+      POSTGRES_DB: pricemonitor
+    ports:
+      - "5436:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pricemonitor"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: price-monitor-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:
